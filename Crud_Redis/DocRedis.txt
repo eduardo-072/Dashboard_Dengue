@@ -1,0 +1,54 @@
+# Modelagem Redis - Sistema Biblioteca Digital
+
+### Estrutura de Dados
+Usamos Redis como banco NoSQL chave-valor.
+
+**1. Hash para cada livro**
+Chave: `livro:{id}`
+Campos:
+- id: int
+- titulo: string
+- autor: string 
+- categoria: string
+- ano_publicacao: int
+- quantidade_disponivel: int
+- status: string [Disponível | Emprestado]
+
+**2. Set com IDs de todos os livros**
+Chave: `livros` 
+Tipo: Set
+Valor: IDs de todos os livros cadastrados. Usado pra listar todos sem fazer KEYS.
+
+**3. Contador de ID**
+Chave: `contador_id_livro`
+Tipo: String/Int
+Função: INCR pra gerar ID único sequencial.
+
+### Justificativa
+Hash foi escolhido por permitir atualização de campos individuais sem reescrever o objeto todo. Set garante listagem rápida O(1) e evita duplicatas.
+
+
+# Como Executar o Projeto
+
+### Pré-requisitos
+1. Python 3.9+
+2. Redis instalado e rodando na porta 6379
+
+### Backend
+1. Instale as dependências: `pip install -r requirements.txt`
+2. Rode o Redis: `redis-server`
+3. Inicie a API: `uvicorn main:app --reload`
+4. Acesse a doc automática: http://localhost:8000/docs
+
+### Frontend 
+1. Abra o arquivo `index.html` direto no navegador
+2. Certifique-se que o backend está rodando em http://localhost:8000
+
+### Endpoints da API
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| POST | /livros | Cadastrar livro |
+| GET | /livros | Listar todos |
+| GET | /livros/{id} | Consultar por ID |
+| PUT | /livros/{id} | Atualizar livro |
+| DELETE | /livros/{id} | Excluir livro |
